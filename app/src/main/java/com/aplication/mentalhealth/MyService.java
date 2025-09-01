@@ -14,14 +14,19 @@ public class MyService extends Service {
 
         // Recupera o parametro da intent
         String nome = intent.getStringExtra("nome");
-        if (nome == null) nome = "Usuário";
 
+        final String nomeParaProcessar;
+        if (nome == null) {
+            nomeParaProcessar = "Usuário";
+        } else {
+            nomeParaProcessar = nome;
+        }
         // Executa o processamento em uma nova thread para não travar a UI
         new Thread(() -> {
             try {
                 Thread.sleep(2000); // Simula um delay de 2 segundos
 
-                String resultadoProcessado = processarNome(nome);
+                String resultadoProcessado = processarNome(nomeParaProcessar);
 
                 // Grava o resultado no banco de dados SQLite
                 gravarResultadoNoBanco(resultadoProcessado);
